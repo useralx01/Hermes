@@ -7,7 +7,7 @@
   "author": "Veyra contributors; derived from Nous Research Hermes Agent",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/iamlicht1f1-maker/Veyra.git"
+    "url": "git+https://github.com/iamlicht1f1-maker/Hermes.git"
   },
   "type": "module",
   "main": "dist/electron-main.mjs",

@@ -27,13 +27,13 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/iamlicht1f1-maker/Veyra.git"
+    "url": "git+https://github.com/iamlicht1f1-maker/Hermes.git"
   },
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/iamlicht1f1-maker/Veyra/issues"
+    "url": "https://github.com/iamlicht1f1-maker/Hermes/issues"
   },
-  "homepage": "https://github.com/iamlicht1f1-maker/Veyra#readme",
+  "homepage": "https://github.com/iamlicht1f1-maker/Hermes#readme",
   "devDependencies": {
     "@eslint/js": "9.39.5",
     "typescript-eslint": "8.64.0",
