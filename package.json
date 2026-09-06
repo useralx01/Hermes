@@ -1,7 +1,7 @@
 {
-  "name": "veyra",
+  "name": "hermes-agent",
   "version": "1.0.0",
-  "description": "Veyra is a customized AI-agent platform derived from Nous Research's Hermes Agent, with PocketLM local inference routing.",
+  "description": "Hermes (Veyra) is a customized Hermes Agent distribution with PocketLM local inference routing.",
   "private": true,
   "workspaces": [
     "apps/*",

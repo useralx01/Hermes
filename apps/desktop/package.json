@@ -1,6 +1,6 @@
 {
-  "name": "veyra",
-  "productName": "Veyra",
+  "name": "hermes",
+  "productName": "Hermes (Veyra)",
   "private": true,
   "version": "0.17.0",
   "description": "Veyra desktop, derived from Nous Research's Hermes Agent.",
@@ -186,7 +186,7 @@
   "build": {
     "electronVersion": "40.10.2",
     "appId": "dev.veyra.agent",
-    "productName": "Veyra",
+    "productName": "Hermes (Veyra)",
     "executableName": "Hermes",
     "protocols": [
       {

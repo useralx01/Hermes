@@ -1,13 +1,13 @@
-# Veyra Development Guide
+# Hermes (Veyra) Development Guide
 
-Instructions for AI coding assistants and developers working on Veyra, derived from
+Instructions for AI coding assistants and developers working on Hermes (Veyra), derived from
 the Hermes Agent codebase. Existing module and command names remain for compatibility.
 
 **Never give up on the right solution.**
 
-## What Veyra Is
+## What Hermes (Veyra) Is
 
-Veyra is a customized personal AI agent, derived from Hermes Agent, that runs the same agent core across a CLI, a
+Hermes (Veyra) is a customized Hermes Agent distribution that runs the same agent core across a CLI, a
 messaging gateway (Telegram, Discord, Slack, and ~20 other platforms), a TUI,
 and an Electron desktop app. It learns across sessions (memory + skills),
 delegates to subagents, runs scheduled jobs, and drives a real terminal and
