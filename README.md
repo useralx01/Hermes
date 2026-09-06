@@ -1,13 +1,18 @@
 <p align="center">
-  <img src="assets/banner.png" alt="Hermes Agent" width="100%">
+  <img src="assets/banner.png" alt="Veyra, derived from Hermes Agent" width="100%">
 </p>
 
-# Hermes Agent ☤
+# Veyra
 
-> **Customized source fork.** This clean-history snapshot preserves Nous Research's
-> MIT-licensed Hermes Agent and adds the local desktop/tooling work described in
+> **Independent customized product derived from Hermes Agent.** Veyra preserves
+> Nous Research's MIT-licensed Hermes Agent and adds the desktop/tooling work described in
 > [`FORK_NOTES.md`](FORK_NOTES.md), including automatic PocketLM selection for local
 > inference. It contains no personal Hermes state or model weights.
+
+Veyra retains the established `hermes` command and Python import names for upstream
+compatibility; `veyra` is also provided as a command alias. This repository is not an
+official Nous Research release. Upstream documentation links below describe the inherited
+Hermes Agent foundation and may not cover Veyra-specific additions.
 <p align="center">
   <a href="https://hermes-agent.nousresearch.com/">Hermes Agent</a> | <a href="https://hermes-agent.nousresearch.com/">Hermes Desktop</a>
 </p>

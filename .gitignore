@@ -215,5 +215,7 @@ native/fts5_cjk/*.so
 /mcp-research-data/
 *.gguf
 *.safetensors
+*.onnx
+*.egg-info/
 *.pt
 *.pth
