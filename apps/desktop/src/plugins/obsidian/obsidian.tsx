@@ -1,6 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
-
 import { Button, cn, Codicon, host, Input, Streamdown } from '@hermes/plugin-sdk'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import { dismissTreePane } from '@/components/pane-shell/tree/store'
 import { readDesktopDir, readDesktopFileText, writeDesktopFileText } from '@/lib/desktop-fs'
@@ -52,7 +51,7 @@ function useVault() {
       try {
         const found = (await window.hermesDesktop?.obsidian?.vaults?.()) ?? []
 
-        if (!active) return
+        if (!active) {return}
 
         setKnownVaults(found)
         const saved = stored(OBSIDIAN_VAULT_KEY)
@@ -65,7 +64,7 @@ function useVault() {
       } catch (error) {
         notifyError(error, 'Could not detect Obsidian vaults')
       } finally {
-        if (active) setDetecting(false)
+        if (active) {setDetecting(false)}
       }
     })()
 
@@ -88,7 +87,7 @@ function useVault() {
       title: 'Choose Obsidian vault'
     })
 
-    if (picked?.[0]) setVault(picked[0])
+    if (picked?.[0]) {setVault(picked[0])}
   }, [setVault, vault])
 
   return { detecting, knownVaults, pickVault, setVault, vault }
@@ -105,6 +104,7 @@ function useVaultNotes(vault: string) {
 
     if (!vault) {
       setNotes([])
+
       return
     }
 
@@ -112,13 +112,13 @@ function useVaultNotes(vault: string) {
     setError('')
     void scanMarkdownNotes(vault, readDesktopDir)
       .then(found => {
-        if (active) setNotes(found)
+        if (active) {setNotes(found)}
       })
       .catch(cause => {
-        if (active) setError(cause instanceof Error ? cause.message : String(cause))
+        if (active) {setError(cause instanceof Error ? cause.message : String(cause))}
       })
       .finally(() => {
-        if (active) setLoading(false)
+        if (active) {setLoading(false)}
       })
 
     return () => {
@@ -297,8 +297,9 @@ export function ObsidianPage() {
 
   const selectNote = useCallback(
     (path: string) => {
-      if (!isInsideVault(vault, path)) return
-      if (dirty && !window.confirm('Discard unsaved changes?')) return
+      if (!isInsideVault(vault, path)) {return}
+
+      if (dirty && !window.confirm('Discard unsaved changes?')) {return}
 
       persist(OBSIDIAN_NOTE_KEY, path)
       setSelected(path)
@@ -307,7 +308,7 @@ export function ObsidianPage() {
   )
 
   useEffect(() => {
-    if (!vault || notes.length === 0) return
+    if (!vault || notes.length === 0) {return}
 
     if (!selected || !isInsideVault(vault, selected) || !notes.includes(selected)) {
       selectNote(notes[0])
@@ -320,12 +321,13 @@ export function ObsidianPage() {
     if (!selected || !isInsideVault(vault, selected) || loading || !notes.includes(selected)) {
       setDraft('')
       setSavedText('')
+
       return
     }
 
     void readDesktopFileText(selected)
       .then(result => {
-        if (!active) return
+        if (!active) {return}
         setDraft(result.text)
         setSavedText(result.text)
       })
@@ -337,9 +339,10 @@ export function ObsidianPage() {
   }, [loading, notes, selected, vault])
 
   const save = useCallback(async () => {
-    if (!selected || !isInsideVault(vault, selected)) return
+    if (!selected || !isInsideVault(vault, selected)) {return}
 
     setSaving(true)
+
     try {
       await writeDesktopFileText(selected, draft)
       setSavedText(draft)
@@ -359,11 +362,12 @@ export function ObsidianPage() {
     }
 
     window.addEventListener('keydown', onKeyDown)
+
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [save])
 
   const createNote = async () => {
-    if (!vault) return
+    if (!vault) {return}
 
     const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19)
     const path = joinFsPath(vault, `Untitled ${stamp}.md`)
@@ -380,7 +384,7 @@ export function ObsidianPage() {
   }
 
   const openNative = () => {
-    if (selected) void window.hermesDesktop?.openExternal?.(`obsidian://open?path=${encodeURIComponent(selected)}`)
+    if (selected) {void window.hermesDesktop?.openExternal?.(`obsidian://open?path=${encodeURIComponent(selected)}`)}
   }
 
   if (!vault) {

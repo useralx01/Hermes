@@ -774,6 +774,7 @@ export function watchInPage(doc: Document, holder: WatchHolder, stage: WatchStag
       for (let node = el.firstChild; node; node = node.nextSibling) {
         if (node.nodeType === 3 && (node.nodeValue || '').trim()) {
           words = true
+
           break
         }
       }
@@ -788,6 +789,7 @@ export function watchInPage(doc: Document, holder: WatchHolder, stage: WatchStag
       while (up) {
         if (bag.has(up)) {
           inside = true
+
           break
         }
 
@@ -1013,6 +1015,7 @@ export function watchInPage(doc: Document, holder: WatchHolder, stage: WatchStag
     // clump sizes and the picks are independent of each other. Read in a fixed
     // order below: reordering these calls changes the sequence.
     let seed = 0
+
     const roll = () => {
       const noise = Math.sin(++seed * 78.233) * 43758.5453
 

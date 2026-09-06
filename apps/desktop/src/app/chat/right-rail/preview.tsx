@@ -1,8 +1,8 @@
 import { useStore } from '@nanostores/react'
 
 import { $restartPreviewServer } from '@/app/contrib/panes'
-import { $activeGatewayProfile } from '@/store/profile'
 import { $previewReloadRequest, $previewTabs, closeRightRailTab } from '@/store/preview'
+import { $activeGatewayProfile } from '@/store/profile'
 
 import { PreviewPane } from './preview-pane'
 

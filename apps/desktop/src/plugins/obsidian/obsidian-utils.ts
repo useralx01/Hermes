@@ -45,18 +45,18 @@ export async function scanMarkdownNotes(
   while (pending.length > 0 && notes.length < maxNotes) {
     const dir = pending.shift()
 
-    if (!dir) break
+    if (!dir) {break}
 
     const result = await readDir(dir)
 
     for (const entry of result.entries ?? []) {
       if (entry.isDirectory) {
-        if (!HIDDEN_DIRS.has(entry.name) && !entry.name.startsWith('.')) pending.push(entry.path)
+        if (!HIDDEN_DIRS.has(entry.name) && !entry.name.startsWith('.')) {pending.push(entry.path)}
       } else if (isMarkdownNote(entry.path)) {
         notes.push(entry.path)
       }
 
-      if (notes.length >= maxNotes) break
+      if (notes.length >= maxNotes) {break}
     }
   }
 
@@ -66,7 +66,7 @@ export async function scanMarkdownNotes(
 export function filterNotes(vault: string, notes: string[], query: string): string[] {
   const needle = query.trim().toLocaleLowerCase()
 
-  if (!needle) return notes
+  if (!needle) {return notes}
 
   return notes.filter(path => noteLabel(vault, path).toLocaleLowerCase().includes(needle))
 }

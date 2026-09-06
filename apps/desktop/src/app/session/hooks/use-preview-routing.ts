@@ -3,7 +3,6 @@ import { useCallback } from 'react'
 import { gatewayEventCompletedFileDiff } from '@/lib/gateway-events'
 import { normalizeOrLocalPreviewTarget } from '@/lib/local-preview'
 import { reachablePreviewUrl } from '@/lib/preview-reach'
-import { $activeGatewayProfile, normalizeProfileKey } from '@/store/profile'
 import {
   $previewTabs,
   beginPreviewServerRestart,
@@ -14,6 +13,7 @@ import {
   progressPreviewServerRestart,
   requestPreviewReload
 } from '@/store/preview'
+import { $activeGatewayProfile, normalizeProfileKey } from '@/store/profile'
 import { $activeSessionId, $currentCwd } from '@/store/session'
 import { $focusedRuntimeId, $sessionTiles } from '@/store/session-states'
 import type { RpcEvent } from '@/types/hermes'
@@ -99,6 +99,7 @@ export function usePreviewRouting({ baseHandleGatewayEvent, currentCwd, requestG
               // URL this machine can load, keeping the original as the label so
               // the user still sees the address the agent named.
               const url = resolved.kind === 'url' ? await reachablePreviewUrl(resolved.url) : resolved.url
+
               const reached = {
                 ...(url === resolved.url ? resolved : { ...resolved, label: resolved.label || target, url }),
                 browserProfile: normalizeProfileKey(event.profile || $activeGatewayProfile.get())

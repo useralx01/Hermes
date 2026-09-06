@@ -321,6 +321,7 @@ test('reapOrphans on a corrupt file quarantines and does not rewrite', async () 
 
 test('reapOrphans on a corrupt file without a quarantine hook still skips the rewrite', async () => {
   const writes: string[] = []
+
   const store = {
     read: () => 'garbage{{{',
     value: () => 'garbage{{{',
@@ -337,6 +338,7 @@ test('reapOrphans on a corrupt file without a quarantine hook still skips the re
 
 test('an empty or missing ownership file is NOT corrupt — reap sweeps normally', async () => {
   const writes: string[] = []
+
   const store = {
     read: () => '',
     value: () => '',

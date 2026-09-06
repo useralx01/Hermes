@@ -3,8 +3,8 @@ import {
   host,
   PALETTE_AREA,
   type PaletteContribution,
-  ROUTES_AREA,
-  type RouteContribution
+  type RouteContribution,
+  ROUTES_AREA
 } from '@hermes/plugin-sdk'
 
 import {

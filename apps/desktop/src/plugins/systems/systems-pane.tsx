@@ -22,9 +22,10 @@ type SystemAction = {
 }
 
 export function skillListContains(value: unknown, name: string): boolean {
-  if (!value || typeof value !== 'object') return false
+  if (!value || typeof value !== 'object') {return false}
   const skills = (value as { skills?: unknown }).skills
-  if (!skills || typeof skills !== 'object') return false
+
+  if (!skills || typeof skills !== 'object') {return false}
 
   return Object.values(skills as Record<string, unknown>).some(group =>
     Array.isArray(group) && group.some(skill => String(skill) === name)
@@ -68,12 +69,14 @@ export function SystemsPane() {
 
   const checkSystems = useCallback(async () => {
     setChecking(true)
+
     const [nextComputer, nextPocketLM, nextRepair, nextSkills] = await Promise.allSettled([
       host.computerUseStatus(),
       host.pocketLM.status(),
       host.repair.status(),
       host.request('skills.manage', { action: 'list', profile })
     ])
+
     setComputer(nextComputer.status === 'fulfilled' ? nextComputer.value : null)
     setPocketlm(nextPocketLM.status === 'fulfilled' ? nextPocketLM.value : null)
     setRepair(nextRepair.status === 'fulfilled' ? nextRepair.value : null)
@@ -98,12 +101,15 @@ export function SystemsPane() {
 
   const fixProblems = async () => {
     setFixing(true)
+
     try {
       const result = await host.repair.run()
       setRepair(result)
+
       if (result.restart_required) {
         await host.restartGateway()
       }
+
       host.notify({ kind: 'success', message: result.changed?.length ? result.changed.join(' · ') : s.healthy })
     } catch (error) {
       host.notifyError(error, s.fixProblems)
@@ -115,10 +121,12 @@ export function SystemsPane() {
   const openOrInstallWalletGuide = async () => {
     if (walletGuideInstalled) {
       host.navigate(SYSTEM_DESTINATIONS.wallet)
+
       return
     }
 
     setInstallingWallet(true)
+
     try {
       await host.request('skills.manage', {
         action: 'install',
@@ -126,9 +134,11 @@ export function SystemsPane() {
         query: 'official/payments/mpp-agent'
       })
       const readback = await host.request('skills.manage', { action: 'list', profile })
+
       if (!skillListContains(readback, 'mpp-agent')) {
         throw new Error(s.walletInstallUnverified)
       }
+
       setWalletGuideInstalled(true)
       host.notify({ kind: 'success', message: s.walletGuideInstalled })
       host.navigate(SYSTEM_DESTINATIONS.wallet)
@@ -141,6 +151,7 @@ export function SystemsPane() {
 
   const statusLabel = (ready?: boolean | null, running?: boolean) =>
     ready ? s.ready : running ? s.starting : s.stopped
+
   const walletSupported = platform !== 'win32'
 
   const actions: SystemAction[] = [
