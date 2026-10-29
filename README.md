@@ -13,6 +13,30 @@ All internal package, command, and Python import names remain `hermes` or
 `hermes-agent` for compatibility. This repository is not an
 official Nous Research release. Upstream documentation links below describe the inherited
 Hermes Agent foundation and may not cover Hermes (Veyra)-specific additions.
+
+## About this snapshot
+
+This repository is a customized source snapshot of Hermes Agent. For the changes
+specific to this distribution, start with [FORK_NOTES.md](FORK_NOTES.md).
+
+- [PocketLM integration](hermes_cli/pocketlm_runtime.py) and its
+  [provider registration](plugins/model-providers/pocketlm/__init__.py) connect a
+  compatible local runtime to Hermes.
+- [PocketLM integration tests](tests/test_pocketlm_runtime.py) cover the adapter's
+  expected behavior.
+- [Obsidian memory integration](agent/obsidian_memory.py) contains the optional
+  vault-related additions described in the fork notes.
+
+The underlying agent, gateway and other inherited components are credited to
+[Nous Research and the Hermes contributors](https://github.com/NousResearch/hermes-agent).
+PocketLM's FP8 large-model path remains experimental; the GGUF path uses llama.cpp.
+
+## Upstream guide
+
+The installation commands and documentation below are retained from the upstream
+project. They install upstream Hermes, not a packaged release of this customized
+snapshot.
+
 <p align="center">
   <a href="https://hermes-agent.nousresearch.com/">Hermes Agent</a> | <a href="https://hermes-agent.nousresearch.com/">Hermes Desktop</a>
 </p>
